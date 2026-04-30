@@ -1,0 +1,568 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { ShieldCheck, Trophy, Users, Globe, Smartphone, Code2, Cloud, Lightbulb, BadgeCheck, Globe2 } from "lucide-react";
+import Image from "next/image";
+
+
+const WHY = [
+  { Icon: ShieldCheck, title: "Ethical by Default",       desc: "Full transparency in pricing, timelines, and progress..." },
+  { Icon: Trophy,      title: "Quality-First Culture",    desc: "Our multi-stage QA process ensures every output..." },
+  { Icon: Users,       title: "Dedicated In-House Teams", desc: "Six specialist teams, all in-house — no outsourcing..." },
+  { Icon: Globe,       title: "Global-Grade Expertise",   desc: "India-based talent delivering to international quality..." },
+];
+
+// ─── BRAND COLOURS (extracted from logo) ──────────────────────────────────────
+// Navy  #1B2B6E  — "glit" wordmark + "technology" subtitle
+// Cyan  #00AEEF  — "zern" highlight + circuit arc colour
+// ─────────────────────────────────────────────────────────────────────────────
+
+const SERVICES = [
+  { icon: Globe, title: "Web Development",    desc: "Full-stack web applications built for performance, scalability, and seamless user experience — from MVPs to enterprise platforms." },
+  { icon: Smartphone, title: "Mobile Apps",         desc: "Cross-platform and native mobile apps for iOS and Android that are intuitive, polished, and built to retain users." },
+  { icon: Code2,  title: "Custom Software",    desc: "Bespoke solutions designed around your exact business workflows, processes, and long-term growth objectives." },
+  { icon: Cloud,  title: "Cloud Solutions",    desc: "Cloud architecture and DevOps pipelines that keep your systems reliable, secure, and ready to scale at any point." },
+  { icon: ShieldCheck,  title: "QA & Testing",       desc: "End-to-end quality assurance ensuring every release meets rigorous standards before it ever reaches your users." },
+  { icon: Lightbulb,  title: "IT Consulting",      desc: "Strategic technology roadmaps and expert advisory that guide your digital transformation with clarity and confidence." },
+];
+
+const STATS = [
+  { value: "34+", label: "Projects Delivered" },
+  { value: "6",   label: "Specialist Teams"   },
+  { value: "8+",  label: "Years Experience"   },
+  { value: "100%",label: "Quality Assured"    },
+];
+
+const STEPS = [
+  { num: "01", title: "Discover",  desc: "We map your goals, users, and technical requirements before a single line of code is written." },
+  { num: "02", title: "Architect", desc: "Robust technical architecture and user-centric interfaces aligned with your brand and vision." },
+  { num: "03", title: "Build",     desc: "Six specialised teams deliver in transparent agile sprints with regular progress updates." },
+  { num: "04", title: "Launch",    desc: "Rigorous QA, seamless deployment, and post-launch support for lasting performance." },
+];
+
+const TECH = ["React", "Next.js", "Flutter", "Node.js", "Python", "TypeScript", "AWS", "Docker", "MongoDB", "PostgreSQL", "React Native", "GraphQL", "Kubernetes", "Redis"];
+
+export default function Page() {
+  const [scrolled, setScrolled] = useState(false);
+  const [form,     setForm]     = useState({ name: "", email: "", project: "", message: "" });
+  const [sent,     setSent]     = useState(false);
+
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
+
+  const go = (id: string) => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+  }
+};
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        body { overflow-x: hidden; }
+
+        :root {
+          --navy:      #1B2B6E;
+          --navy-deep: #111D52;
+          --navy-soft: #2D3F8A;
+          --cyan:      #00AEEF;
+          --cyan-dark: #0090C8;
+          --cyan-soft: #E6F6FD;
+          --bg:        #FFFFFF;
+          --bg-subtle: #F5F8FF;
+          --bg-mid:    #EEF2FB;
+          --text:      #1B2B6E;
+          --text-body: #3D4E7A;
+          --text-muted:#7080A8;
+          --border:    #DDE3F5;
+        }
+
+        @keyframes fadeUp    { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes marquee   { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+        @keyframes pulseRing { 0%,100% { transform:scale(1); opacity:.35; } 50% { transform:scale(1.12); opacity:.6; } }
+
+        .a1 { animation: fadeUp .65s .05s both; }
+        .a2 { animation: fadeUp .65s .18s both; }
+        .a3 { animation: fadeUp .65s .30s both; }
+        .a4 { animation: fadeUp .65s .42s both; }
+        .a5 { animation: fadeUp .65s .54s both; }
+
+        .nav-link {
+          font-size:14px; font-weight:600; color:var(--text-muted);
+          cursor:pointer; transition:color .18s; font-family:'Outfit',sans-serif;
+        }
+        .nav-link:hover { color:var(--navy); }
+
+        .btn-primary {
+          background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+          color:#fff; border:none; border-radius:10px;
+          padding:13px 28px; font-size:15px; font-weight:700;
+          font-family:'Outfit',sans-serif; cursor:pointer;
+          transition:all .22s; box-shadow:0 4px 18px rgba(0,174,239,.28);
+        }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,174,239,.42); }
+
+        .btn-outline {
+          background:transparent; color:var(--navy);
+          border:2px solid var(--border); border-radius:10px;
+          padding:12px 28px; font-size:15px; font-weight:600;
+          font-family:'Outfit',sans-serif; cursor:pointer; transition:all .22s;
+        }
+        .btn-outline:hover { border-color:var(--cyan); color:var(--cyan-dark); background:var(--cyan-soft); }
+
+        .svc-card {
+          background:#fff; border:1.5px solid var(--border);
+          border-radius:16px; padding:30px 26px;
+          transition:all .26s; position:relative; overflow:hidden;
+        }
+        .svc-card::before {
+          content:''; position:absolute; top:0; left:0; right:0; height:3px;
+          background:linear-gradient(90deg,var(--cyan),var(--navy));
+          transform:scaleX(0); transform-origin:left; transition:transform .3s;
+        }
+        .svc-card:hover { transform:translateY(-6px); box-shadow:0 16px 44px rgba(27,43,110,.1); border-color:rgba(0,174,239,.3); }
+        .svc-card:hover::before { transform:scaleX(1); }
+
+        .step-card {
+          background:#fff; border:1.5px solid var(--border); border-radius:16px;
+          padding:24px 22px; transition:all .24s; display:flex; gap:18; align-items:flex-start;
+        }
+        .step-card:hover { border-color:var(--cyan); box-shadow:0 8px 28px rgba(0,174,239,.1); }
+
+        .why-card {
+          background:var(--bg-subtle); border:1.5px solid var(--border); border-radius:16px;
+          padding:28px 26px; transition:all .24s;
+        }
+        .why-card:hover { background:#fff; border-color:rgba(0,174,239,.4); box-shadow:0 8px 28px rgba(27,43,110,.08); }
+
+        .tech-b {
+          background:#fff; border:1.5px solid var(--border); border-radius:100px;
+          padding:8px 22px; font-size:13px; font-weight:600;
+          color:var(--text-body); white-space:nowrap; font-family:'Outfit',sans-serif;
+        }
+
+        .f-input {
+          width:100%; background:#fff; border:1.5px solid var(--border); border-radius:10px;
+          padding:13px 16px; color:var(--text); font-size:15px;
+          font-family:'Outfit',sans-serif; outline:none; transition:border-color .2s, box-shadow .2s;
+        }
+        .f-input:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,174,239,.12); }
+        .f-input::placeholder { color:#B0BBCE; }
+
+        .sec-label {
+          font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+          color:var(--cyan-dark); font-family:'Outfit',sans-serif;
+        }
+
+        .grad {
+          background:linear-gradient(135deg,var(--navy) 0%,var(--cyan) 100%);
+          -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+
+        .g3  { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+        .g2  { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        .g4  { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+        .g2c { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+
+        @media(max-width:960px){
+          .g3  { grid-template-columns:1fr 1fr; }
+          .g2c { grid-template-columns:1fr; gap:40px; }
+          .g4  { grid-template-columns:repeat(2,1fr); }
+          .hide-m { display:none !important; }
+          .hero-h { font-size:42px !important; letter-spacing:-1px !important; }
+        }
+        @media(max-width:580px){
+          .g3  { grid-template-columns:1fr; }
+          .g2  { grid-template-columns:1fr; }
+          .hero-h { font-size:34px !important; }
+          .sec-h  { font-size:30px !important; }
+        }
+      `}</style>
+
+      <div style={{ fontFamily:"'Outfit',sans-serif", background:"var(--bg)", color:"var(--text)", overflowX:"hidden" }}>
+
+        {/* ══ NAV ══ */}
+        <nav style={{
+          position:"fixed", top:0, left:0, right:0, zIndex:300,
+          height:68, padding:"0 6%",
+          display:"flex", alignItems:"center", justifyContent:"space-between",
+          background: scrolled ? "rgba(255,255,255,.97)" : "rgba(255,255,255,.9)",
+          backdropFilter:"blur(16px)",
+          borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
+          boxShadow: scrolled ? "0 2px 20px rgba(27,43,110,.07)" : "none",
+          transition:"all .3s",
+        }}>
+            {/* LEFT */}
+          <div style={{ display:"flex", alignItems:"center", gap:10, cursor:"pointer" }} onClick={() => go("home")}>
+            <div style={{ height: 40, display: "flex", alignItems: "center" }}>
+              <Image
+                src="/glitzern-logo-no-bg-2.png"
+                alt="Glitzern Technology"
+                width={70}
+                height={40}
+                style={{ objectFit: "contain" }}
+                priority
+              />
+          </div>
+            <span style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:16.5, letterSpacing:"-.3px" }}>
+              <span style={{ color:"var(--navy)" }}>glit</span>
+              <span style={{ color:"var(--cyan)" }}>zern</span>
+              <span style={{ color:"var(--text-muted)", fontSize:13, fontWeight:500, marginLeft:5 }}>technology</span>
+            </span>
+          </div>
+
+          {/* RIGHT GROUP */}
+          <div style={{ display:"flex", alignItems:"center", gap:24 }}>
+            
+            <div className="hide-m" style={{ display:"flex", gap:20 }}>
+              {["Services","Process","About","Contact"].map(l => (
+                <span key={l} className="nav-link" onClick={() => go(l.toLowerCase())}>
+                  {l}
+                </span>
+              ))}
+            </div>
+
+            <button
+              className="btn-primary hide-m"
+              style={{ padding:"10px 22px", fontSize:13.5 }}
+              onClick={() => go("contact")}
+            >
+              Get in Touch
+            </button>
+
+          </div>
+        </nav>
+
+        {/* ══ HERO ══ */}
+        <section id="home" style={{
+          minHeight:"100vh", position:"relative",
+          display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center",
+          padding:"120px 6% 80px", textAlign:"center",
+          background:"linear-gradient(170deg,#F0F5FF 0%,#FFFFFF 55%,#E8F7FD 100%)",
+          overflow:"hidden",
+        }}>
+          {/* Decorative rings */}
+          {[{s:460,t:"-80px",r:"-80px"},{s:300,t:"-40px",r:"-40px"}].map((r,i) => (
+            <div key={i} style={{
+              position:"absolute", width:r.s, height:r.s, borderRadius:"50%",
+              top:r.t, right:r.r,
+              border:`1.5px solid rgba(0,174,239,${i===0?.14:.08})`,
+              pointerEvents:"none",
+              animation: i===0 ? "pulseRing 8s ease-in-out infinite" : "none",
+            }} />
+          ))}
+          <div style={{
+            position:"absolute", bottom:"-60px", left:"-60px", width:380, height:380, borderRadius:"50%",
+            border:"1.5px solid rgba(0,174,239,.1)", pointerEvents:"none",
+            animation:"pulseRing 10s ease-in-out infinite reverse",
+          }} />
+          {/* Dot grid */}
+          <div style={{
+            position:"absolute", inset:0, pointerEvents:"none",
+            backgroundImage:"radial-gradient(circle,rgba(27,43,110,.06) 1px,transparent 1px)",
+            backgroundSize:"32px 32px",
+          }} />
+
+          <div className="a1" style={{
+            display:"inline-flex", alignItems:"center", gap:8,
+            background:"rgba(0,174,239,.08)", border:"1.5px solid rgba(0,174,239,.22)",
+            borderRadius:100, padding:"7px 18px", marginBottom:32,
+            fontSize:13, fontWeight:600, color:"var(--cyan-dark)",
+          }}>
+            <span style={{ width:7,height:7,borderRadius:"50%",background:"var(--cyan)",display:"inline-block" }} />
+            Software Development Partner · Tiruchirappalli, India
+          </div>
+
+          <h1 className="a2 hero-h" style={{
+            fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800,
+            fontSize:64, letterSpacing:"-2px", lineHeight:1.1,
+            color:"var(--navy)", maxWidth:820, marginBottom:24,
+          }}>
+            Software That Moves Your{" "}
+            <span className="grad">Business Forward</span>
+          </h1>
+
+          <p className="a3" style={{
+            fontSize:18, color:"var(--text-body)", maxWidth:520,
+            lineHeight:1.75, marginBottom:42, fontWeight:400,
+          }}>
+            Glitzern Technology delivers reliable, quality-driven software for businesses across India and beyond. Ethical practice. Expert teams. Real results.
+          </p>
+
+          <div className="a4" style={{ display:"flex", gap:14, flexWrap:"wrap", justifyContent:"center", marginBottom:72 }}>
+            <button className="btn-primary" onClick={() => go("contact")}>Start Your Project →</button>
+            <button className="btn-outline" onClick={() => go("services")}>Explore Services</button>
+          </div>
+
+          {/* Stats */}
+          <div className="a5 g4" style={{
+            background:"#fff", border:"1.5px solid var(--border)", borderRadius:16,
+            overflow:"hidden", maxWidth:680, width:"100%",
+            boxShadow:"0 4px 24px rgba(27,43,110,.08)",
+          }}>
+            {STATS.map((s,i) => (
+              <div key={i} style={{
+                padding:"22px 10px", textAlign:"center",
+                borderRight: i < STATS.length-1 ? "1px solid var(--border)" : "none",
+              }}>
+                <div style={{
+                  fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:30, fontWeight:800,
+                  background:"linear-gradient(135deg,var(--navy),var(--cyan))",
+                  WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent",
+                }}>{s.value}</div>
+                <div style={{ fontSize:11.5, color:"var(--text-muted)", marginTop:4, fontWeight:600, textTransform:"uppercase", letterSpacing:".06em" }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ══ SERVICES ══ */}
+        <section id="services" style={{ padding:"96px 6%", background:"var(--bg-subtle)" }}>
+          <div style={{ maxWidth:1160, margin:"0 auto" }}>
+            <div style={{ textAlign:"center", marginBottom:52 }}>
+              <span className="sec-label">What We Do</span>
+              <h2 className="sec-h" style={{
+                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
+                letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:14,
+              }}>Services Built Around Your Goals</h2>
+              <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:480, margin:"0 auto", lineHeight:1.7 }}>
+                Our 6 specialist teams cover every layer of modern software — from concept to deployment.
+              </p>
+            </div>
+            <div className="g3">
+              {SERVICES.map((s,i) => (
+                <div key={i} className="svc-card">
+                  <div style={{
+                    width:48, height:48, borderRadius:12, marginBottom:20,
+                    background:"linear-gradient(135deg,rgba(0,174,239,.1),rgba(27,43,110,.07))",
+                    display:"flex", alignItems:"center", justifyContent:"center", fontSize:22,
+                  }}>{<s.icon size={22} color="var(--cyan)" strokeWidth={1.8} />}</div>
+                  <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:17, fontWeight:700, color:"var(--navy)", marginBottom:10 }}>{s.title}</h3>
+                  <p style={{ fontSize:14.5, color:"var(--text-body)", lineHeight:1.68 }}>{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══ PROCESS ══ */}
+        <section id="process" style={{ padding:"96px 6%", background:"var(--bg)" }}>
+          <div style={{ maxWidth:1160, margin:"0 auto" }} className="g2c">
+            <div>
+              <span className="sec-label">How We Work</span>
+              <h2 style={{
+                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
+                letterSpacing:"-1.2px", color:"var(--navy)", lineHeight:1.15, marginTop:10, marginBottom:18,
+              }}>A Process That Delivers, Every Time</h2>
+              <p style={{ fontSize:16, color:"var(--text-body)", lineHeight:1.75, marginBottom:34 }}>
+                Agile, transparent, and quality-driven. Our structured delivery model ensures your project stays on track, on budget, and above expectations at every release.
+              </p>
+              <button className="btn-primary" onClick={() => go("contact")}>Discuss Your Project →</button>
+            </div>
+            <div style={{ display:"flex", flexDirection:"column", gap:24 }}>
+              {STEPS.map((s,i) => (
+                <div key={i} className="step-card" style={{ display: "flex", alignItems: "flex-start", gap: 20 }}>
+                  <div style={{
+                    flexShrink:0, width:42, height:42, borderRadius:11,
+                    background: i%2===0 ? "linear-gradient(135deg,var(--cyan),var(--navy))" : "var(--bg-mid)",
+                    display:"flex", alignItems:"center", justifyContent:"center",
+                    fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:13,
+                    color: i%2===0 ? "#fff" : "var(--navy)",
+                  }}>{s.num}</div>
+                  <div>
+                    <h4 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:16, fontWeight:700, color:"var(--navy)", marginBottom:6 }}>{s.title}</h4>
+                    <p style={{ fontSize:14, color:"var(--text-body)", lineHeight:1.65 }}>{s.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══ WHY GLITZERN ══ */}
+        <section id="about" style={{ padding:"96px 6%", background:"var(--bg-mid)" }}>
+          <div style={{ maxWidth:1160, margin:"0 auto" }}>
+            <div style={{ textAlign:"center", marginBottom:52 }}>
+              <span className="sec-label">Why Glitzern</span>
+              <h2 style={{
+                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
+                letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:12,
+              }}>Built on Trust. Driven by Quality.</h2>
+              <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:460, margin:"0 auto" }}>
+                What sets Glitzern apart isn't just what we build — it's how we build it.
+              </p>
+            </div>
+            <div className="g2">
+              {WHY.map((w, i) => (
+                <div key={i} className="why-card">
+                  <div style={{
+                    width: 44, height: 44, borderRadius: 12, marginBottom: 18,
+                    background: "#fff", border: "1.5px solid var(--border)",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    boxShadow: "0 2px 10px rgba(27,43,110,.07)",
+                  }}>
+                    <w.Icon size={20} color="var(--cyan)" strokeWidth={1.8} />
+                  </div>
+                  <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:17, fontWeight:700, color:"var(--navy)", marginBottom:10 }}>{w.title}</h3>
+                  <p style={{ fontSize:14.5, color:"var(--text-body)", lineHeight:1.68 }}>{w.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══ TECH MARQUEE ══ */}
+        <section style={{ padding:"56px 0", background:"#fff", overflow:"hidden", borderTop:"1px solid var(--border)", borderBottom:"1px solid var(--border)" }}>
+          <p style={{ textAlign:"center", fontSize:11, fontWeight:700, letterSpacing:".12em", textTransform:"uppercase", color:"var(--text-muted)", marginBottom:28 }}>
+            Technologies We Work With
+          </p>
+          <div style={{ display:"flex", overflow:"hidden", maskImage:"linear-gradient(to right,transparent,black 10%,black 90%,transparent)" }}>
+            <div style={{ display:"flex", gap:12, animation:"marquee 28s linear infinite", width:"max-content" }}>
+              {[...TECH,...TECH].map((t,i) => <span key={i} className="tech-b">{t}</span>)}
+            </div>
+          </div>
+        </section>
+
+        {/* ══ CONTACT ══ */}
+        <section id="contact" style={{ padding:"96px 6%", background:"var(--bg-subtle)" }}>
+          <div style={{ maxWidth:760, margin:"0 auto" }}>
+            <div style={{ textAlign:"center", marginBottom:52 }}>
+              <span className="sec-label">Contact Us</span>
+              <h2 style={{
+                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
+                letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:14,
+              }}>Ready to Build Something Great?</h2>
+              <p style={{ fontSize:16.5, color:"var(--text-body)" }}>Tell us about your project and our team will respond within 24 hours.</p>
+            </div>
+
+            {sent ? (
+              <div style={{
+                textAlign:"center", padding:"64px 40px",
+                background:"#fff", border:"1.5px solid rgba(0,174,239,.3)",
+                borderRadius:20, boxShadow:"0 8px 32px rgba(0,174,239,.1)",
+              }}>
+                <div style={{
+                  width:64, height:64, borderRadius:"50%",
+                  background:"linear-gradient(135deg,var(--cyan),var(--navy))",
+                  display:"flex", alignItems:"center", justifyContent:"center",
+                  fontSize:26, margin:"0 auto 20px", color:"#fff",
+                }}>✓</div>
+                <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:24, fontWeight:700, color:"var(--navy)", marginBottom:12 }}>Message Sent!</h3>
+                <p style={{ color:"var(--text-body)" }}>Our team will be in touch within 24 hours. We look forward to working with you.</p>
+              </div>
+            ) : (
+              <div style={{ background:"#fff", borderRadius:20, padding:"44px 40px", border:"1.5px solid var(--border)", boxShadow:"0 6px 32px rgba(27,43,110,.07)" }}>
+                <form onSubmit={e => { e.preventDefault(); setSent(true); }} style={{ display:"flex", flexDirection:"column", gap:18 }}>
+                  <div className="g2">
+                    <div>
+                      <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Full Name</label>
+                      <input className="f-input" type="text" required placeholder="Your name"
+                        value={form.name} onChange={e => setForm({...form,name:e.target.value})} />
+                    </div>
+                    <div>
+                      <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Email Address</label>
+                      <input className="f-input" type="email" required placeholder="you@company.com"
+                        value={form.email} onChange={e => setForm({...form,email:e.target.value})} />
+                    </div>
+                  </div>
+                  <div>
+                    <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Project Type</label>
+                    <input className="f-input" type="text" placeholder="e.g. Mobile App, Web Platform, Custom Software"
+                      value={form.project} onChange={e => setForm({...form,project:e.target.value})} />
+                  </div>
+                  <div>
+                    <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Tell Us About Your Project</label>
+                    <textarea className="f-input" required rows={5}
+                      placeholder="Describe your goals, requirements, and ideal timeline..."
+                      style={{ resize:"vertical" }}
+                      value={form.message} onChange={e => setForm({...form,message:e.target.value})} />
+                  </div>
+                  <button type="submit" className="btn-primary" style={{ padding:"15px", fontSize:16, marginTop:4 }}>
+                    Send Message →
+                  </button>
+                </form>
+              </div>
+            )}
+
+            <div style={{ marginTop:36, display:"flex", gap:24, flexWrap:"wrap", justifyContent:"center" }}>
+              {[
+                { icon:"📍", text:"Tiruchirappalli, Tamil Nadu, India" },
+                { icon:"✉️",  text:"contact@glitzerntechnology.com"    },
+                { icon:"⏱",  text:"Response within 24 hours"          },
+              ].map((c,i) => (
+                <div key={i} style={{ display:"flex", alignItems:"center", gap:8, fontSize:14, color:"var(--text-body)", fontWeight:500 }}>
+                  <span>{c.icon}</span>{c.text}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══ FOOTER ══ */}
+        <footer style={{ padding:"48px 6% 32px", background:"var(--navy-deep)" }}>
+          <div style={{ maxWidth:1160, margin:"0 auto" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:36, marginBottom:40 }}>
+              <div style={{ maxWidth:300 }}>
+                <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:16 }}>
+                  <div style={{ height: 40, display: "flex", alignItems: "center" }}>
+                    <Image
+                      src="/glitzern-logo-no-bg-2.png"
+                      alt="Glitzern Technology"
+                      width={50}
+                      height={20}
+                      style={{ objectFit: "contain" }}
+                      priority
+                    />
+                  </div>
+                  <span style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:15.5 }}>
+                    <span style={{ color:"#fff" }}>glit</span>
+                    <span style={{ color:"var(--cyan)" }}>zern</span>
+                    <span style={{ color:"rgba(255,255,255,.45)", fontSize:12, fontWeight:500, marginLeft:4 }}>technology</span>
+                  </span>
+                </div>
+                <p style={{ fontSize:13.5, color:"rgba(255,255,255,.4)", lineHeight:1.7 }}>
+                  1st Floor, Tanish Complex, Thillainagar,<br />
+                  11-C Cross, Tiruchirappalli,<br />
+                  Tamil Nadu, India — 620 018
+                </p>
+              </div>
+              <div style={{ display:"flex", gap:56, flexWrap:"wrap" }}>
+                {[
+                  { label:"Services", items:["Web Development","Mobile Apps","Custom Software","IT Consulting"] },
+                  { label:"Company",  items:["About Us","Our Process","Contact","Privacy Policy"] },
+                ].map(col => (
+                  <div key={col.label}>
+                    <p style={{ fontSize:11, fontWeight:700, letterSpacing:".1em", textTransform:"uppercase", color:"var(--cyan)", marginBottom:14 }}>{col.label}</p>
+                    {col.items.map(s => (
+                      <p
+                        key={s}
+                        className="text-item"
+                        style={{
+                          fontSize: 13.5,
+                          marginBottom: 9,
+                          cursor: "pointer",
+                          transition: "color .18s"
+                        }}>{s}</p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div style={{ borderTop:"1px solid rgba(255,255,255,.08)", paddingTop:24, display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:10 }}>
+              <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>© 2025 Glitzern Technology Pvt. Ltd. All rights reserved.</p>
+              <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>Ethical Practice · Quality Software · Global Standards</p>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+    </>
+  );
+}
