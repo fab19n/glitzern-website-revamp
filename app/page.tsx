@@ -1,46 +1,111 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { ShieldCheck, Trophy, Users, Globe, Smartphone, Code2, Cloud, Lightbulb, BadgeCheck, Globe2 } from "lucide-react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
+import { Globe, Code2, Cpu, Smartphone, ShieldCheck, HeadphonesIcon, BadgeCheck, Users, DollarSign, Star } from "lucide-react";
 
-
-const WHY = [
-  { Icon: ShieldCheck, title: "Ethical by Default",       desc: "Full transparency in pricing, timelines, and progress..." },
-  { Icon: Trophy,      title: "Quality-First Culture",    desc: "Our multi-stage QA process ensures every output..." },
-  { Icon: Users,       title: "Dedicated In-House Teams", desc: "Six specialist teams, all in-house — no outsourcing..." },
-  { Icon: Globe,       title: "Global-Grade Expertise",   desc: "India-based talent delivering to international quality..." },
-];
-
-// ─── BRAND COLOURS (extracted from logo) ──────────────────────────────────────
-// Navy  #1B2B6E  — "glit" wordmark + "technology" subtitle
-// Cyan  #00AEEF  — "zern" highlight + circuit arc colour
-// ─────────────────────────────────────────────────────────────────────────────
+// ─── DATA ─────────────────────────────────────────────────────────────────────
 
 const SERVICES = [
-  { icon: Globe, title: "Web Development",    desc: "Full-stack web applications built for performance, scalability, and seamless user experience — from MVPs to enterprise platforms." },
-  { icon: Smartphone, title: "Mobile Apps",         desc: "Cross-platform and native mobile apps for iOS and Android that are intuitive, polished, and built to retain users." },
-  { icon: Code2,  title: "Custom Software",    desc: "Bespoke solutions designed around your exact business workflows, processes, and long-term growth objectives." },
-  { icon: Cloud,  title: "Cloud Solutions",    desc: "Cloud architecture and DevOps pipelines that keep your systems reliable, secure, and ready to scale at any point." },
-  { icon: ShieldCheck,  title: "QA & Testing",       desc: "End-to-end quality assurance ensuring every release meets rigorous standards before it ever reaches your users." },
-  { icon: Lightbulb,  title: "IT Consulting",      desc: "Strategic technology roadmaps and expert advisory that guide your digital transformation with clarity and confidence." },
+  {
+    Icon: Globe,
+    title: "Customized Web Design",
+    desc: "We create visually appealing, responsive, and functional websites tailored to your brand. Every design is built to deliver an exceptional user experience that drives engagement and conversions.",
+  },
+  {
+    Icon: Code2,
+    title: "Web Development",
+    desc: "Robust, scalable, and secure web solutions using the latest technologies. From simple informational sites to complex platforms, we deliver high-quality solutions aligned to your business objectives.",
+  },
+  {
+    Icon: Cpu,
+    title: "Custom Software Solutions",
+    desc: "Off-the-shelf software often falls short. We develop bespoke solutions — from ERP systems to CRM platforms — that streamline your operations, enhance productivity, and give you a competitive edge.",
+  },
+  {
+    Icon: Smartphone,
+    title: "Mobile App Development",
+    desc: "Native and cross-platform mobile applications for Android and iOS. Our apps are designed for seamless user experiences, leveraging the latest mobile technologies to engage users and drive results.",
+  },
+  {
+    Icon: ShieldCheck,
+    title: "QA & Testing",
+    desc: "Rigorous quality assurance processes ensure every solution we deliver is free of defects and performs as intended. We conduct thorough testing and validation to guarantee optimal functionality.",
+  },
+  {
+    Icon: HeadphonesIcon,
+    title: "IT Consulting & Support",
+    desc: "From initial conceptualization through to continuous support, we ensure your technological needs are met with precision. Our team is always ready with technical assistance, updates, and enhancements.",
+  },
 ];
 
 const STATS = [
-  { value: "34+", label: "Projects Delivered" },
-  { value: "6",   label: "Specialist Teams"   },
-  { value: "8+",  label: "Years Experience"   },
-  { value: "100%",label: "Quality Assured"    },
+  { value: "34+",  label: "Projects Delivered" },
+  { value: "18+",  label: "Clients Worldwide"  },
+  { value: "6",    label: "Specialist Teams"   },
+  { value: "100%", label: "Quality Assured"    },
 ];
 
 const STEPS = [
-  { num: "01", title: "Discover",  desc: "We map your goals, users, and technical requirements before a single line of code is written." },
-  { num: "02", title: "Architect", desc: "Robust technical architecture and user-centric interfaces aligned with your brand and vision." },
-  { num: "03", title: "Build",     desc: "Six specialised teams deliver in transparent agile sprints with regular progress updates." },
-  { num: "04", title: "Launch",    desc: "Rigorous QA, seamless deployment, and post-launch support for lasting performance." },
+  {
+    num: "01", title: "Consultation",
+    desc: "We begin by understanding your business, goals, and challenges. Through detailed consultations, we gather insights that guide the development of tailored solutions.",
+  },
+  {
+    num: "02", title: "Conceptualization",
+    desc: "Based on the consultation, we conceptualize a solution that aligns with your objectives — involving brainstorming, research, and the creation of a clear project roadmap.",
+  },
+  {
+    num: "03", title: "Development",
+    desc: "Our development phase is marked by collaboration and transparency. Using agile methodologies, we ensure flexibility and adaptability throughout, allowing for adjustments as needed.",
+  },
+  {
+    num: "04", title: "Quality Assurance",
+    desc: "Quality is paramount at Glitzern. Our rigorous QA processes ensure every solution is free of defects and performs as intended through thorough testing and validation.",
+  },
+  {
+    num: "05", title: "Deployment",
+    desc: "Upon successful testing, we proceed with deployment. We handle all aspects of implementation, ensuring a seamless transition and minimal disruption to your operations.",
+  },
+  {
+    num: "06", title: "Support & Maintenance",
+    desc: "Our commitment extends beyond deployment. We provide ongoing support and maintenance to keep your solutions up-to-date, secure, and running smoothly at all times.",
+  },
 ];
 
-const TECH = ["React", "Next.js", "Flutter", "Node.js", "Python", "TypeScript", "AWS", "Docker", "MongoDB", "PostgreSQL", "React Native", "GraphQL", "Kubernetes", "Redis"];
+const WHY = [
+  {
+    Icon: DollarSign,
+    title: "Quality at Affordable Cost",
+    desc: "High-quality services shouldn't come with a high price tag. Our pricing models are transparent and competitive, ensuring you receive the best value for your investment regardless of budget.",
+  },
+  {
+    Icon: BadgeCheck,
+    title: "Full Project Management",
+    desc: "We follow a structured approach to project management — ensuring timely delivery and adherence to budget. From initial planning to final deployment, we keep you informed at every stage.",
+  },
+  {
+    Icon: HeadphonesIcon,
+    title: "Exceptional Customer Support",
+    desc: "Our relationship with clients doesn't end with project delivery. We offer comprehensive after-sales support to ensure your solutions continue to perform optimally long after launch.",
+  },
+  {
+    Icon: Star,
+    title: "Commitment to Excellence",
+    desc: "Exceeding client expectations is at the core of our values. Our commitment to excellence is reflected in our meticulous attention to detail, rigorous quality control, and relentless pursuit of innovation.",
+  },
+];
+
+const CLIENTS = [
+  "ICICI Bank", "Aircel", "Yes Bank", "Office 360 Degree", "SGS",
+  "GudMedic", "Vetha", "Ckvin", "Stop Over", "Jaya",
+  "Unison", "TL Transporter", "MK Bottle", "RCBN",
+  "PNP Oracle Support", "JM Computer Service", "Cogitoergosum", "WS Publication",
+];
+
+const TECH = ["React", "Next.js", "Flutter", "Node.js", "Python", "TypeScript", "AWS", "Docker", "MongoDB", "PostgreSQL", "React Native", "GraphQL", "Swift", "Kotlin"];
+
+// ─── APP ──────────────────────────────────────────────────────────────────────
 
 export default function Page() {
   const [scrolled, setScrolled] = useState(false);
@@ -53,12 +118,8 @@ export default function Page() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const go = (id: string) => {
-  const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
-  }
-};
+  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
   return (
     <>
       <style>{`
@@ -71,7 +132,6 @@ export default function Page() {
         :root {
           --navy:      #1B2B6E;
           --navy-deep: #111D52;
-          --navy-soft: #2D3F8A;
           --cyan:      #00AEEF;
           --cyan-dark: #0090C8;
           --cyan-soft: #E6F6FD;
@@ -132,7 +192,7 @@ export default function Page() {
 
         .step-card {
           background:#fff; border:1.5px solid var(--border); border-radius:16px;
-          padding:24px 22px; transition:all .24s; display:flex; gap:18; align-items:flex-start;
+          padding:24px 22px; transition:all .24s; display:flex; gap:18px; align-items:flex-start;
         }
         .step-card:hover { border-color:var(--cyan); box-shadow:0 8px 28px rgba(0,174,239,.1); }
 
@@ -141,6 +201,14 @@ export default function Page() {
           padding:28px 26px; transition:all .24s;
         }
         .why-card:hover { background:#fff; border-color:rgba(0,174,239,.4); box-shadow:0 8px 28px rgba(27,43,110,.08); }
+
+        .client-chip {
+          background:#fff; border:1.5px solid var(--border); border-radius:100px;
+          padding:10px 22px; font-size:13.5px; font-weight:600;
+          color:var(--text-body); font-family:'Outfit',sans-serif;
+          transition:all .2s; white-space:nowrap;
+        }
+        .client-chip:hover { border-color:var(--cyan); color:var(--navy); background:var(--cyan-soft); }
 
         .tech-b {
           background:#fff; border:1.5px solid var(--border); border-radius:100px;
@@ -199,18 +267,15 @@ export default function Page() {
           boxShadow: scrolled ? "0 2px 20px rgba(27,43,110,.07)" : "none",
           transition:"all .3s",
         }}>
-            {/* LEFT */}
           <div style={{ display:"flex", alignItems:"center", gap:10, cursor:"pointer" }} onClick={() => go("home")}>
-            <div style={{ height: 40, display: "flex", alignItems: "center" }}>
-              <Image
-                src="/glitzern-logo-no-bg-2.png"
-                alt="Glitzern Technology"
-                width={70}
-                height={40}
-                style={{ objectFit: "contain" }}
-                priority
-              />
-          </div>
+            <Image
+              src="/glitzern-logo-no-bg-2.png"
+              alt="Glitzern Technology"
+              width={80}
+              height={80}
+              style={{ objectFit:"contain" }}
+              priority
+            />
             <span style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:16.5, letterSpacing:"-.3px" }}>
               <span style={{ color:"var(--navy)" }}>glit</span>
               <span style={{ color:"var(--cyan)" }}>zern</span>
@@ -218,26 +283,15 @@ export default function Page() {
             </span>
           </div>
 
-          {/* RIGHT GROUP */}
-          <div style={{ display:"flex", alignItems:"center", gap:24 }}>
-            
-            <div className="hide-m" style={{ display:"flex", gap:20 }}>
-              {["Services","Process","About","Contact"].map(l => (
-                <span key={l} className="nav-link" onClick={() => go(l.toLowerCase())}>
-                  {l}
-                </span>
-              ))}
-            </div>
-
-            <button
-              className="btn-primary hide-m"
-              style={{ padding:"10px 22px", fontSize:13.5 }}
-              onClick={() => go("contact")}
-            >
-              Get in Touch
-            </button>
-
+          <div className="hide-m" style={{ display:"flex", gap:36 }}>
+            {["Services","Process","Clients","About","Contact"].map(l => (
+              <span key={l} className="nav-link" onClick={() => go(l.toLowerCase())}>{l}</span>
+            ))}
           </div>
+
+          <button className="btn-primary hide-m" style={{ padding:"10px 22px", fontSize:13.5 }} onClick={() => go("contact")}>
+            Get in Touch
+          </button>
         </nav>
 
         {/* ══ HERO ══ */}
@@ -253,7 +307,7 @@ export default function Page() {
             <div key={i} style={{
               position:"absolute", width:r.s, height:r.s, borderRadius:"50%",
               top:r.t, right:r.r,
-              border:`1.5px solid rgba(0,174,239,${i===0?.14:.08})`,
+              border:`1.5px solid rgba(0,174,239,${i===0 ? .14 : .08})`,
               pointerEvents:"none",
               animation: i===0 ? "pulseRing 8s ease-in-out infinite" : "none",
             }} />
@@ -263,21 +317,21 @@ export default function Page() {
             border:"1.5px solid rgba(0,174,239,.1)", pointerEvents:"none",
             animation:"pulseRing 10s ease-in-out infinite reverse",
           }} />
-          {/* Dot grid */}
           <div style={{
             position:"absolute", inset:0, pointerEvents:"none",
             backgroundImage:"radial-gradient(circle,rgba(27,43,110,.06) 1px,transparent 1px)",
             backgroundSize:"32px 32px",
           }} />
 
+          {/* Badge */}
           <div className="a1" style={{
             display:"inline-flex", alignItems:"center", gap:8,
             background:"rgba(0,174,239,.08)", border:"1.5px solid rgba(0,174,239,.22)",
             borderRadius:100, padding:"7px 18px", marginBottom:32,
             fontSize:13, fontWeight:600, color:"var(--cyan-dark)",
           }}>
-            <span style={{ width:7,height:7,borderRadius:"50%",background:"var(--cyan)",display:"inline-block" }} />
-            Software Development Partner · Tiruchirappalli, India
+            <span style={{ width:7, height:7, borderRadius:"50%", background:"var(--cyan)", display:"inline-block" }} />
+            Premier Technology Solutions Provider · Serving Clients Worldwide
           </div>
 
           <h1 className="a2 hero-h" style={{
@@ -285,15 +339,16 @@ export default function Page() {
             fontSize:64, letterSpacing:"-2px", lineHeight:1.1,
             color:"var(--navy)", maxWidth:820, marginBottom:24,
           }}>
-            Software That Moves Your{" "}
-            <span className="grad">Business Forward</span>
+            Your Potential.{" "}
+            <span className="grad">Our Passion.</span>
+            <br />We Make IT Happen.
           </h1>
 
           <p className="a3" style={{
-            fontSize:18, color:"var(--text-body)", maxWidth:520,
+            fontSize:18, color:"var(--text-body)", maxWidth:560,
             lineHeight:1.75, marginBottom:42, fontWeight:400,
           }}>
-            Glitzern Technology delivers reliable, quality-driven software for businesses across India and beyond. Ethical practice. Expert teams. Real results.
+            Glitzern Technology is your trusted partner throughout every stage of the software development lifecycle — from initial conceptualization and consulting to comprehensive development and continuous support.
           </p>
 
           <div className="a4" style={{ display:"flex", gap:14, flexWrap:"wrap", justifyContent:"center", marginBottom:72 }}>
@@ -304,7 +359,7 @@ export default function Page() {
           {/* Stats */}
           <div className="a5 g4" style={{
             background:"#fff", border:"1.5px solid var(--border)", borderRadius:16,
-            overflow:"hidden", maxWidth:680, width:"100%",
+            overflow:"hidden", maxWidth:720, width:"100%",
             boxShadow:"0 4px 24px rgba(27,43,110,.08)",
           }}>
             {STATS.map((s,i) => (
@@ -317,7 +372,9 @@ export default function Page() {
                   background:"linear-gradient(135deg,var(--navy),var(--cyan))",
                   WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent",
                 }}>{s.value}</div>
-                <div style={{ fontSize:11.5, color:"var(--text-muted)", marginTop:4, fontWeight:600, textTransform:"uppercase", letterSpacing:".06em" }}>{s.label}</div>
+                <div style={{ fontSize:11.5, color:"var(--text-muted)", marginTop:4, fontWeight:600, textTransform:"uppercase", letterSpacing:".06em" }}>
+                  {s.label}
+                </div>
               </div>
             ))}
           </div>
@@ -331,9 +388,9 @@ export default function Page() {
               <h2 className="sec-h" style={{
                 fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
                 letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:14,
-              }}>Services Built Around Your Goals</h2>
-              <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:480, margin:"0 auto", lineHeight:1.7 }}>
-                Our 6 specialist teams cover every layer of modern software — from concept to deployment.
+              }}>End-to-End Technology Services</h2>
+              <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:520, margin:"0 auto", lineHeight:1.7 }}>
+                Whether you're a start-up seeking to make your mark or an established business enhancing your digital presence — we have a solution for you.
               </p>
             </div>
             <div className="g3">
@@ -342,9 +399,14 @@ export default function Page() {
                   <div style={{
                     width:48, height:48, borderRadius:12, marginBottom:20,
                     background:"linear-gradient(135deg,rgba(0,174,239,.1),rgba(27,43,110,.07))",
-                    display:"flex", alignItems:"center", justifyContent:"center", fontSize:22,
-                  }}>{<s.icon size={22} color="var(--cyan)" strokeWidth={1.8} />}</div>
-                  <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:17, fontWeight:700, color:"var(--navy)", marginBottom:10 }}>{s.title}</h3>
+                    display:"flex", alignItems:"center", justifyContent:"center",
+                    color:"var(--cyan)",
+                  }}>
+                    <s.Icon size={22} strokeWidth={1.8} />
+                  </div>
+                  <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:17, fontWeight:700, color:"var(--navy)", marginBottom:10 }}>
+                    {s.title}
+                  </h3>
                   <p style={{ fontSize:14.5, color:"var(--text-body)", lineHeight:1.68 }}>{s.desc}</p>
                 </div>
               ))}
@@ -360,24 +422,26 @@ export default function Page() {
               <h2 style={{
                 fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
                 letterSpacing:"-1.2px", color:"var(--navy)", lineHeight:1.15, marginTop:10, marginBottom:18,
-              }}>A Process That Delivers, Every Time</h2>
+              }}>Our Process</h2>
               <p style={{ fontSize:16, color:"var(--text-body)", lineHeight:1.75, marginBottom:34 }}>
-                Agile, transparent, and quality-driven. Our structured delivery model ensures your project stays on track, on budget, and above expectations at every release.
+                A structured, transparent six-step delivery model — from understanding your goals all the way through to ongoing support. We keep you informed and involved at every stage, making the process smooth and hassle-free.
               </p>
               <button className="btn-primary" onClick={() => go("contact")}>Discuss Your Project →</button>
             </div>
-            <div style={{ display:"flex", flexDirection:"column", gap:24 }}>
+            <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
               {STEPS.map((s,i) => (
-                <div key={i} className="step-card" style={{ display: "flex", alignItems: "flex-start", gap: 20 }}>
+                <div key={i} className="step-card" style={{ gap:18 }}>
                   <div style={{
                     flexShrink:0, width:42, height:42, borderRadius:11,
                     background: i%2===0 ? "linear-gradient(135deg,var(--cyan),var(--navy))" : "var(--bg-mid)",
                     display:"flex", alignItems:"center", justifyContent:"center",
-                    fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:13,
+                    fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:12,
                     color: i%2===0 ? "#fff" : "var(--navy)",
                   }}>{s.num}</div>
                   <div>
-                    <h4 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:16, fontWeight:700, color:"var(--navy)", marginBottom:6 }}>{s.title}</h4>
+                    <h4 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:16, fontWeight:700, color:"var(--navy)", marginBottom:6 }}>
+                      {s.title}
+                    </h4>
                     <p style={{ fontSize:14, color:"var(--text-body)", lineHeight:1.65 }}>{s.desc}</p>
                   </div>
                 </div>
@@ -390,27 +454,29 @@ export default function Page() {
         <section id="about" style={{ padding:"96px 6%", background:"var(--bg-mid)" }}>
           <div style={{ maxWidth:1160, margin:"0 auto" }}>
             <div style={{ textAlign:"center", marginBottom:52 }}>
-              <span className="sec-label">Why Glitzern</span>
+              <span className="sec-label">Why Choose Us</span>
               <h2 style={{
                 fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
                 letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:12,
-              }}>Built on Trust. Driven by Quality.</h2>
-              <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:460, margin:"0 auto" }}>
-                What sets Glitzern apart isn't just what we build — it's how we build it.
+              }}>Why Choose Glitzern?</h2>
+              <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:500, margin:"0 auto", lineHeight:1.7 }}>
+                We believe every business deserves the best technology solutions to thrive in today's competitive market — at a price that makes sense.
               </p>
             </div>
             <div className="g2">
-              {WHY.map((w, i) => (
+              {WHY.map((w,i) => (
                 <div key={i} className="why-card">
                   <div style={{
-                    width: 44, height: 44, borderRadius: 12, marginBottom: 18,
-                    background: "#fff", border: "1.5px solid var(--border)",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    boxShadow: "0 2px 10px rgba(27,43,110,.07)",
+                    width:44, height:44, borderRadius:12, marginBottom:18,
+                    background:"#fff", border:"1.5px solid var(--border)",
+                    display:"flex", alignItems:"center", justifyContent:"center",
+                    color:"var(--cyan)", boxShadow:"0 2px 10px rgba(27,43,110,.07)",
                   }}>
-                    <w.Icon size={20} color="var(--cyan)" strokeWidth={1.8} />
+                    <w.Icon size={20} strokeWidth={1.8} />
                   </div>
-                  <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:17, fontWeight:700, color:"var(--navy)", marginBottom:10 }}>{w.title}</h3>
+                  <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:17, fontWeight:700, color:"var(--navy)", marginBottom:10 }}>
+                    {w.title}
+                  </h3>
                   <p style={{ fontSize:14.5, color:"var(--text-body)", lineHeight:1.68 }}>{w.desc}</p>
                 </div>
               ))}
@@ -418,8 +484,54 @@ export default function Page() {
           </div>
         </section>
 
+        {/* ══ TRUSTED CLIENTS ══ */}
+        <section id="clients" style={{ padding:"96px 6%", background:"var(--bg)" }}>
+          <div style={{ maxWidth:1160, margin:"0 auto" }}>
+            <div style={{ textAlign:"center", marginBottom:52 }}>
+              <span className="sec-label">Our Clients</span>
+              <h2 style={{
+                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
+                letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:12,
+              }}>Trusted by Businesses Worldwide</h2>
+              <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:520, margin:"0 auto", lineHeight:1.7 }}>
+                From start-ups to established enterprises — our client-centric approach has earned us a reputation for reliability, innovation, and excellence across industries worldwide.
+              </p>
+            </div>
+
+            {/* Client chips */}
+            <div style={{ display:"flex", flexWrap:"wrap", gap:12, justifyContent:"center", marginBottom:52 }}>
+              {CLIENTS.map((c,i) => (
+                <span key={i} className="client-chip">{c}</span>
+              ))}
+            </div>
+
+            {/* Mission statement banner */}
+            <div style={{
+              background:"linear-gradient(135deg,var(--navy) 0%,#2D3F8A 100%)",
+              borderRadius:20, padding:"44px 48px",
+              display:"flex", alignItems:"center", justifyContent:"space-between",
+              flexWrap:"wrap", gap:28,
+            }}>
+              <div style={{ maxWidth:580 }}>
+                <p style={{
+                  fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:22, fontWeight:700,
+                  color:"#fff", lineHeight:1.5, marginBottom:12,
+                }}>
+                  "Your Potential. Our Passion. We Make IT Happen."
+                </p>
+                <p style={{ fontSize:15, color:"rgba(255,255,255,.6)", lineHeight:1.7 }}>
+                  Our mission is to empower businesses of every size with high-quality, customized technology solutions at affordable prices — ensuring satisfaction regardless of project size or budget.
+                </p>
+              </div>
+              <button className="btn-primary" style={{ flexShrink:0 }} onClick={() => go("contact")}>
+                Work With Us →
+              </button>
+            </div>
+          </div>
+        </section>
+
         {/* ══ TECH MARQUEE ══ */}
-        <section style={{ padding:"56px 0", background:"#fff", overflow:"hidden", borderTop:"1px solid var(--border)", borderBottom:"1px solid var(--border)" }}>
+        <section style={{ padding:"56px 0", background:"var(--bg-subtle)", overflow:"hidden", borderTop:"1px solid var(--border)", borderBottom:"1px solid var(--border)" }}>
           <p style={{ textAlign:"center", fontSize:11, fontWeight:700, letterSpacing:".12em", textTransform:"uppercase", color:"var(--text-muted)", marginBottom:28 }}>
             Technologies We Work With
           </p>
@@ -431,15 +543,17 @@ export default function Page() {
         </section>
 
         {/* ══ CONTACT ══ */}
-        <section id="contact" style={{ padding:"96px 6%", background:"var(--bg-subtle)" }}>
+        <section id="contact" style={{ padding:"96px 6%", background:"var(--bg)" }}>
           <div style={{ maxWidth:760, margin:"0 auto" }}>
             <div style={{ textAlign:"center", marginBottom:52 }}>
               <span className="sec-label">Contact Us</span>
               <h2 style={{
                 fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
                 letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:14,
-              }}>Ready to Build Something Great?</h2>
-              <p style={{ fontSize:16.5, color:"var(--text-body)" }}>Tell us about your project and our team will respond within 24 hours.</p>
+              }}>Ready to Take Your Business to the Next Level?</h2>
+              <p style={{ fontSize:16.5, color:"var(--text-body)", lineHeight:1.7 }}>
+                Contact Glitzern Technology today to discuss your project requirements and discover how we can help you achieve your goals.
+              </p>
             </div>
 
             {sent ? (
@@ -454,7 +568,9 @@ export default function Page() {
                   display:"flex", alignItems:"center", justifyContent:"center",
                   fontSize:26, margin:"0 auto 20px", color:"#fff",
                 }}>✓</div>
-                <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:24, fontWeight:700, color:"var(--navy)", marginBottom:12 }}>Message Sent!</h3>
+                <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:24, fontWeight:700, color:"var(--navy)", marginBottom:12 }}>
+                  Message Sent!
+                </h3>
                 <p style={{ color:"var(--text-body)" }}>Our team will be in touch within 24 hours. We look forward to working with you.</p>
               </div>
             ) : (
@@ -464,25 +580,25 @@ export default function Page() {
                     <div>
                       <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Full Name</label>
                       <input className="f-input" type="text" required placeholder="Your name"
-                        value={form.name} onChange={e => setForm({...form,name:e.target.value})} />
+                        value={form.name} onChange={e => setForm({...form, name:e.target.value})} />
                     </div>
                     <div>
                       <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Email Address</label>
                       <input className="f-input" type="email" required placeholder="you@company.com"
-                        value={form.email} onChange={e => setForm({...form,email:e.target.value})} />
+                        value={form.email} onChange={e => setForm({...form, email:e.target.value})} />
                     </div>
                   </div>
                   <div>
                     <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Project Type</label>
-                    <input className="f-input" type="text" placeholder="e.g. Mobile App, Web Platform, Custom Software"
-                      value={form.project} onChange={e => setForm({...form,project:e.target.value})} />
+                    <input className="f-input" type="text" placeholder="e.g. Mobile App, Web Design, Custom Software"
+                      value={form.project} onChange={e => setForm({...form, project:e.target.value})} />
                   </div>
                   <div>
                     <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Tell Us About Your Project</label>
                     <textarea className="f-input" required rows={5}
                       placeholder="Describe your goals, requirements, and ideal timeline..."
                       style={{ resize:"vertical" }}
-                      value={form.message} onChange={e => setForm({...form,message:e.target.value})} />
+                      value={form.message} onChange={e => setForm({...form, message:e.target.value})} />
                   </div>
                   <button type="submit" className="btn-primary" style={{ padding:"15px", fontSize:16, marginTop:4 }}>
                     Send Message →
@@ -491,11 +607,11 @@ export default function Page() {
               </div>
             )}
 
-            <div style={{ marginTop:36, display:"flex", gap:24, flexWrap:"wrap", justifyContent:"center" }}>
+            {/* Contact info pills — address + response time only */}
+            <div style={{ marginTop:32, display:"flex", gap:24, flexWrap:"wrap", justifyContent:"center" }}>
               {[
-                { icon:"📍", text:"Tiruchirappalli, Tamil Nadu, India" },
-                { icon:"✉️",  text:"contact@glitzerntechnology.com"    },
-                { icon:"⏱",  text:"Response within 24 hours"          },
+                { icon:"📍", text:"No:18/19, Nesavalar Coloni, Thuraiyur, Trichy — 621010" },
+                { icon:"⏱",  text:"Response within 24 hours" },
               ].map((c,i) => (
                 <div key={i} style={{ display:"flex", alignItems:"center", gap:8, fontSize:14, color:"var(--text-body)", fontWeight:500 }}>
                   <span>{c.icon}</span>{c.text}
@@ -509,55 +625,54 @@ export default function Page() {
         <footer style={{ padding:"48px 6% 32px", background:"var(--navy-deep)" }}>
           <div style={{ maxWidth:1160, margin:"0 auto" }}>
             <div style={{ display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:36, marginBottom:40 }}>
-              <div style={{ maxWidth:300 }}>
+              <div style={{ maxWidth:320 }}>
                 <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:16 }}>
-                  <div style={{ height: 40, display: "flex", alignItems: "center" }}>
-                    <Image
-                      src="/glitzern-logo-no-bg-2.png"
-                      alt="Glitzern Technology"
-                      width={50}
-                      height={20}
-                      style={{ objectFit: "contain" }}
-                      priority
-                    />
-                  </div>
+                  <Image
+                    src="/glitzern-logo-no-bg-2.png"
+                    alt="Glitzern Technology"
+                    width={50}
+                    height={20}
+                    style={{ objectFit:"contain" }}
+                    priority
+                  />
                   <span style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:15.5 }}>
                     <span style={{ color:"#fff" }}>glit</span>
                     <span style={{ color:"var(--cyan)" }}>zern</span>
                     <span style={{ color:"rgba(255,255,255,.45)", fontSize:12, fontWeight:500, marginLeft:4 }}>technology</span>
                   </span>
                 </div>
-                <p style={{ fontSize:13.5, color:"rgba(255,255,255,.4)", lineHeight:1.7 }}>
-                  1st Floor, Tanish Complex, Thillainagar,<br />
-                  11-C Cross, Tiruchirappalli,<br />
-                  Tamil Nadu, India — 620 018
+                <p style={{ fontSize:13.5, color:"rgba(255,255,255,.4)", lineHeight:1.75, marginBottom:12 }}>
+                  No:18/19, Nesavalar Coloni,<br />
+                  Malayappan Salai, Thuraiyur,<br />
+                  Trichy — 621010, India
+                </p>
+                <p style={{ fontSize:13, color:"rgba(255,255,255,.25)", fontStyle:"italic" }}>
+                  "Your Potential. Our Passion. We Make IT Happen."
                 </p>
               </div>
+
               <div style={{ display:"flex", gap:56, flexWrap:"wrap" }}>
                 {[
-                  { label:"Services", items:["Web Development","Mobile Apps","Custom Software","IT Consulting"] },
-                  { label:"Company",  items:["About Us","Our Process","Contact","Privacy Policy"] },
+                  { label:"Services", items:["Customized Web Design","Web Development","Custom Software","Mobile App Development","QA & Testing","IT Consulting"] },
+                  { label:"Company",  items:["About Us","Our Process","Our Clients","Contact"] },
                 ].map(col => (
                   <div key={col.label}>
-                    <p style={{ fontSize:11, fontWeight:700, letterSpacing:".1em", textTransform:"uppercase", color:"var(--cyan)", marginBottom:14 }}>{col.label}</p>
+                    <p style={{ fontSize:11, fontWeight:700, letterSpacing:".1em", textTransform:"uppercase", color:"var(--cyan)", marginBottom:14 }}>
+                      {col.label}
+                    </p>
                     {col.items.map(s => (
-                      <p
-                        key={s}
-                        className="text-item"
-                        style={{
-                          fontSize: 13.5,
-                          marginBottom: 9,
-                          cursor: "pointer",
-                          transition: "color .18s"
-                        }}>{s}</p>
+                      <p key={s} style={{ fontSize:13.5, color:"rgba(255,255,255,.4)", marginBottom:9, cursor:"pointer", transition:"color .18s" }}
+                        onMouseEnter={e => (e.target as HTMLElement).style.color="rgba(255,255,255,.8)"}
+                        onMouseLeave={e => (e.target as HTMLElement).style.color="rgba(255,255,255,.4)"}>{s}</p>
                     ))}
                   </div>
                 ))}
               </div>
             </div>
+
             <div style={{ borderTop:"1px solid rgba(255,255,255,.08)", paddingTop:24, display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:10 }}>
               <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>© 2025 Glitzern Technology Pvt. Ltd. All rights reserved.</p>
-              <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>Ethical Practice · Quality Software · Global Standards</p>
+              <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>Software Excellence · Ethical Practice · Global Standards</p>
             </div>
           </div>
         </footer>
