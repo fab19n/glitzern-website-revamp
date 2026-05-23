@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { Globe, Code2, Cpu, Smartphone, ShieldCheck, HeadphonesIcon, BadgeCheck, Users, DollarSign, Star } from "lucide-react";
+import { Globe, Code2, Cpu, Smartphone, ShieldCheck, HeadphonesIcon, BadgeCheck, DollarSign, Star } from "lucide-react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
 
@@ -105,12 +106,16 @@ const CLIENTS = [
 
 const TECH = ["React", "Next.js", "Flutter", "Node.js", "Python", "TypeScript", "AWS", "Docker", "MongoDB", "PostgreSQL", "React Native", "GraphQL", "Swift", "Kotlin"];
 
-// ─── APP ──────────────────────────────────────────────────────────────────────
+// ─── PAGE ─────────────────────────────────────────────────────────────────────
 
 export default function Page() {
-  const [scrolled, setScrolled] = useState(false);
-  const [form,     setForm]     = useState({ name: "", email: "", project: "", message: "" });
-  const [sent,     setSent]     = useState(false);
+  const [scrolled,     setScrolled]     = useState(false);
+  const [form,         setForm]         = useState({ name: "", email: "", project: "", message: "" });
+  const [sent,         setSent]         = useState(false);
+  const [loading,      setLoading]      = useState(false);
+  const [formError,    setFormError]    = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<HCaptcha>(null);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50);
@@ -119,6 +124,43 @@ export default function Page() {
   }, []);
 
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!captchaToken) {
+      setFormError("Please complete the CAPTCHA.");
+      return;
+    }
+
+    setLoading(true);
+    setFormError(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, captchaToken }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setFormError(data.error ?? "Something went wrong. Please try again.");
+        captchaRef.current?.resetCaptcha();
+        setCaptchaToken(null);
+        return;
+      }
+
+      setSent(true);
+    } catch {
+      setFormError("Network error. Please check your connection and try again.");
+      captchaRef.current?.resetCaptcha();
+      setCaptchaToken(null);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -168,6 +210,7 @@ export default function Page() {
           transition:all .22s; box-shadow:0 4px 18px rgba(0,174,239,.28);
         }
         .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,174,239,.42); }
+        .btn-primary:disabled { opacity:0.7; cursor:not-allowed; transform:none; }
 
         .btn-outline {
           background:transparent; color:var(--navy);
@@ -302,7 +345,6 @@ export default function Page() {
           background:"linear-gradient(170deg,#F0F5FF 0%,#FFFFFF 55%,#E8F7FD 100%)",
           overflow:"hidden",
         }}>
-          {/* Decorative rings */}
           {[{s:460,t:"-80px",r:"-80px"},{s:300,t:"-40px",r:"-40px"}].map((r,i) => (
             <div key={i} style={{
               position:"absolute", width:r.s, height:r.s, borderRadius:"50%",
@@ -323,7 +365,6 @@ export default function Page() {
             backgroundSize:"32px 32px",
           }} />
 
-          {/* Badge */}
           <div className="a1" style={{
             display:"inline-flex", alignItems:"center", gap:8,
             background:"rgba(0,174,239,.08)", border:"1.5px solid rgba(0,174,239,.22)",
@@ -356,7 +397,6 @@ export default function Page() {
             <button className="btn-outline" onClick={() => go("services")}>Explore Services</button>
           </div>
 
-          {/* Stats */}
           <div className="a5 g4" style={{
             background:"#fff", border:"1.5px solid var(--border)", borderRadius:16,
             overflow:"hidden", maxWidth:720, width:"100%",
@@ -430,7 +470,7 @@ export default function Page() {
             </div>
             <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
               {STEPS.map((s,i) => (
-                <div key={i} className="step-card" style={{ gap:18 }}>
+                <div key={i} className="step-card">
                   <div style={{
                     flexShrink:0, width:42, height:42, borderRadius:11,
                     background: i%2===0 ? "linear-gradient(135deg,var(--cyan),var(--navy))" : "var(--bg-mid)",
@@ -498,14 +538,12 @@ export default function Page() {
               </p>
             </div>
 
-            {/* Client chips */}
             <div style={{ display:"flex", flexWrap:"wrap", gap:12, justifyContent:"center", marginBottom:52 }}>
               {CLIENTS.map((c,i) => (
                 <span key={i} className="client-chip">{c}</span>
               ))}
             </div>
 
-            {/* Mission statement banner */}
             <div style={{
               background:"linear-gradient(135deg,var(--navy) 0%,#2D3F8A 100%)",
               borderRadius:20, padding:"44px 48px",
@@ -575,7 +613,7 @@ export default function Page() {
               </div>
             ) : (
               <div style={{ background:"#fff", borderRadius:20, padding:"44px 40px", border:"1.5px solid var(--border)", boxShadow:"0 6px 32px rgba(27,43,110,.07)" }}>
-                <form onSubmit={e => { e.preventDefault(); setSent(true); }} style={{ display:"flex", flexDirection:"column", gap:18 }}>
+                <form onSubmit={handleSubmit} style={{ display:"flex", flexDirection:"column", gap:18 }}>
                   <div className="g2">
                     <div>
                       <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Full Name</label>
@@ -600,14 +638,33 @@ export default function Page() {
                       style={{ resize:"vertical" }}
                       value={form.message} onChange={e => setForm({...form, message:e.target.value})} />
                   </div>
-                  <button type="submit" className="btn-primary" style={{ padding:"15px", fontSize:16, marginTop:4 }}>
-                    Send Message →
+
+                  <HCaptcha
+                    sitekey={process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY!}
+                    onVerify={(token) => setCaptchaToken(token)}
+                    onExpire={() => setCaptchaToken(null)}
+                    ref={captchaRef}
+                    theme="light"
+                  />
+
+                  {formError && (
+                    <p style={{ fontSize:13.5, color:"#e05252", fontWeight:500, marginTop:-4 }}>
+                      {formError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="btn-primary"
+                    style={{ padding:"15px", fontSize:16, marginTop:4 }}
+                    disabled={loading}
+                  >
+                    {loading ? "Sending…" : "Send Message →"}
                   </button>
                 </form>
               </div>
             )}
 
-            {/* Contact info pills — address + response time only */}
             <div style={{ marginTop:32, display:"flex", gap:24, flexWrap:"wrap", justifyContent:"center" }}>
               {[
                 { icon:"📍", text:"No:18/19, Nesavalar Coloni, Thuraiyur, Trichy — 621010" },
@@ -661,9 +718,11 @@ export default function Page() {
                       {col.label}
                     </p>
                     {col.items.map(s => (
-                      <p key={s} style={{ fontSize:13.5, color:"rgba(255,255,255,.4)", marginBottom:9, cursor:"pointer", transition:"color .18s" }}
+                      <p key={s}
+                        style={{ fontSize:13.5, color:"rgba(255,255,255,.4)", marginBottom:9, cursor:"pointer", transition:"color .18s" }}
                         onMouseEnter={e => (e.target as HTMLElement).style.color="rgba(255,255,255,.8)"}
-                        onMouseLeave={e => (e.target as HTMLElement).style.color="rgba(255,255,255,.4)"}>{s}</p>
+                        onMouseLeave={e => (e.target as HTMLElement).style.color="rgba(255,255,255,.4)"}
+                      >{s}</p>
                     ))}
                   </div>
                 ))}
