@@ -104,12 +104,18 @@ const CLIENTS = [
   "PNP Oracle Support", "JM Computer Service", "Cogitoergosum", "WS Publication",
 ];
 
-const TECH = ["React", "Next.js", "Flutter", "Node.js", "Python", "TypeScript", "AWS", "Docker", "MongoDB", "PostgreSQL", "React Native", "GraphQL", "Swift", "Kotlin"];
+const TECH = [
+  "React", "Next.js", "Flutter", "Node.js", "Python", "TypeScript",
+  "AWS", "Docker", "MongoDB", "PostgreSQL", "React Native", "GraphQL", "Swift", "Kotlin",
+];
+
+const NAV_LINKS = ["Services", "Process", "Clients", "About", "Contact"];
 
 // ─── PAGE ─────────────────────────────────────────────────────────────────────
 
 export default function Page() {
   const [scrolled,     setScrolled]     = useState(false);
+  const [menuOpen,     setMenuOpen]     = useState(false);
   const [form,         setForm]         = useState({ name: "", email: "", project: "", message: "" });
   const [sent,         setSent]         = useState(false);
   const [loading,      setLoading]      = useState(false);
@@ -123,7 +129,13 @@ export default function Page() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const go = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+  const closeMenu = (id: string) => {
+    setMenuOpen(false);
+    go(id);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -196,20 +208,24 @@ export default function Page() {
         .a4 { animation: fadeUp .65s .42s both; }
         .a5 { animation: fadeUp .65s .54s both; }
 
+        /* ── NAV LINKS ── */
         .nav-link {
           font-size:14px; font-weight:600; color:var(--text-muted);
           cursor:pointer; transition:color .18s; font-family:'Outfit',sans-serif;
         }
         .nav-link:hover { color:var(--navy); }
 
+        /* ── BUTTONS ── */
         .btn-primary {
           background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
           color:#fff; border:none; border-radius:10px;
           padding:13px 28px; font-size:15px; font-weight:700;
           font-family:'Outfit',sans-serif; cursor:pointer;
           transition:all .22s; box-shadow:0 4px 18px rgba(0,174,239,.28);
+          -webkit-tap-highlight-color: transparent;
         }
         .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,174,239,.42); }
+        .btn-primary:active { transform:translateY(0); }
         .btn-primary:disabled { opacity:0.7; cursor:not-allowed; transform:none; }
 
         .btn-outline {
@@ -217,9 +233,11 @@ export default function Page() {
           border:2px solid var(--border); border-radius:10px;
           padding:12px 28px; font-size:15px; font-weight:600;
           font-family:'Outfit',sans-serif; cursor:pointer; transition:all .22s;
+          -webkit-tap-highlight-color: transparent;
         }
         .btn-outline:hover { border-color:var(--cyan); color:var(--cyan-dark); background:var(--cyan-soft); }
 
+        /* ── CARDS ── */
         .svc-card {
           background:#fff; border:1.5px solid var(--border);
           border-radius:16px; padding:30px 26px;
@@ -245,6 +263,7 @@ export default function Page() {
         }
         .why-card:hover { background:#fff; border-color:rgba(0,174,239,.4); box-shadow:0 8px 28px rgba(27,43,110,.08); }
 
+        /* ── CHIPS ── */
         .client-chip {
           background:#fff; border:1.5px solid var(--border); border-radius:100px;
           padding:10px 22px; font-size:13.5px; font-weight:600;
@@ -259,14 +278,19 @@ export default function Page() {
           color:var(--text-body); white-space:nowrap; font-family:'Outfit',sans-serif;
         }
 
+        /* ── FORM ──
+           font-size MUST be 16px to prevent iOS Safari from
+           auto-zooming when an input receives focus.        */
         .f-input {
           width:100%; background:#fff; border:1.5px solid var(--border); border-radius:10px;
-          padding:13px 16px; color:var(--text); font-size:15px;
-          font-family:'Outfit',sans-serif; outline:none; transition:border-color .2s, box-shadow .2s;
+          padding:13px 16px; color:var(--text); font-size:16px;
+          font-family:'Outfit',sans-serif; outline:none;
+          transition:border-color .2s, box-shadow .2s;
         }
         .f-input:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,174,239,.12); }
         .f-input::placeholder { color:#B0BBCE; }
 
+        /* ── LABELS ── */
         .sec-label {
           font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
           color:var(--cyan-dark); font-family:'Outfit',sans-serif;
@@ -277,23 +301,194 @@ export default function Page() {
           -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
         }
 
+        /* ── GRIDS ── */
         .g3  { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
         .g2  { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
         .g4  { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
         .g2c { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
 
+        /* ════════════════════════════════════════════════════
+           RESPONSIVE LAYOUT CLASSES
+           These must live in CSS (not inline style props) so
+           that media queries can actually override them.
+           Inline styles have higher specificity than any CSS
+           rule, including !important, so font-size, padding,
+           and flex-direction are intentionally kept here.
+        ════════════════════════════════════════════════════ */
+
+        /* Section padding — overridden per breakpoint below */
+        .sec-pad { padding: 96px 6%; }
+
+        /* Section headings — font-size overridden per breakpoint */
+        .sec-h {
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-size: 42px;
+          font-weight: 800;
+          letter-spacing: -1.2px;
+          color: var(--navy);
+        }
+
+        /* Hero heading */
+        .hero-h {
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-size: 64px;
+          font-weight: 800;
+          letter-spacing: -2px;
+        }
+
+        /* Mission banner — padding overridden per breakpoint */
+        .mission-banner {
+          background: linear-gradient(135deg, var(--navy) 0%, #2D3F8A 100%);
+          border-radius: 20px;
+          padding: 44px 48px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 28px;
+        }
+
+        /* Form card — padding overridden per breakpoint */
+        .form-card {
+          background: #fff;
+          border-radius: 20px;
+          padding: 44px 40px;
+          border: 1.5px solid var(--border);
+          box-shadow: 0 6px 32px rgba(27,43,110,.07);
+        }
+
+        /* Contact info pills */
+        .contact-pills {
+          margin-top: 32px;
+          display: flex;
+          gap: 24px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        /* Stats strip */
+        .stats-strip {
+          background: #fff;
+          border: 1.5px solid var(--border);
+          border-radius: 16px;
+          overflow: hidden;
+          max-width: 720px;
+          width: 100%;
+          box-shadow: 0 4px 24px rgba(27,43,110,.08);
+        }
+
+        /* Footer */
+        .footer-inner {
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 36px;
+          margin-bottom: 40px;
+        }
+        .footer-cols {
+          display: flex;
+          gap: 56px;
+          flex-wrap: wrap;
+        }
+        .footer-legal {
+          border-top: 1px solid rgba(255,255,255,.08);
+          padding-top: 24px;
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        /* ════════════════════════════════════════════════════
+           HAMBURGER + MOBILE MENU
+        ════════════════════════════════════════════════════ */
+        .hamburger {
+          display: none;
+          flex-direction: column;
+          justify-content: center;
+          gap: 5px;
+          cursor: pointer;
+          padding: 8px;
+          background: none;
+          border: none;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .hamburger span {
+          display: block;
+          width: 24px;
+          height: 2px;
+          background: var(--navy);
+          border-radius: 2px;
+          transition: transform 0.25s, opacity 0.2s;
+        }
+
+        .mob-menu {
+          display: none;
+          position: fixed;
+          top: 68px;
+          left: 0;
+          right: 0;
+          background: rgba(255,255,255,0.99);
+          -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--border);
+          padding: 8px 6% 20px;
+          z-index: 299;
+          flex-direction: column;
+          box-shadow: 0 8px 32px rgba(27,43,110,.12);
+          overflow-y: auto;
+          max-height: calc(100vh - 68px);
+        }
+        .mob-menu.open { display: flex; }
+
+        .mob-link {
+          font-size: 17px;
+          font-weight: 600;
+          color: var(--text-body);
+          padding: 15px 0;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+          font-family: 'Outfit', sans-serif;
+          transition: color 0.2s;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .mob-link:active { color: var(--cyan-dark); }
+
+        /* ════════════════════════════════════════════════════
+           BREAKPOINT 960px — tablet / large phone landscape
+        ════════════════════════════════════════════════════ */
         @media(max-width:960px){
           .g3  { grid-template-columns:1fr 1fr; }
           .g2c { grid-template-columns:1fr; gap:40px; }
           .g4  { grid-template-columns:repeat(2,1fr); }
-          .hide-m { display:none !important; }
-          .hero-h { font-size:42px !important; letter-spacing:-1px !important; }
+
+          .hide-m   { display:none !important; }
+          .hamburger{ display:flex; }
+
+          .sec-pad       { padding: 64px 6%; }
+          .sec-h         { font-size: 34px; letter-spacing: -0.8px; }
+          .hero-h        { font-size: 42px; letter-spacing: -1px; }
+          .mission-banner{ padding: 32px 28px; }
+          .form-card     { padding: 32px 24px; }
+          .footer-inner  { flex-direction: column; gap: 28px; }
+          .footer-cols   { gap: 36px; }
         }
+
+        /* ════════════════════════════════════════════════════
+           BREAKPOINT 580px — small phones
+        ════════════════════════════════════════════════════ */
         @media(max-width:580px){
           .g3  { grid-template-columns:1fr; }
           .g2  { grid-template-columns:1fr; }
-          .hero-h { font-size:34px !important; }
-          .sec-h  { font-size:30px !important; }
+
+          .sec-pad        { padding: 52px 5%; }
+          .sec-h          { font-size: 27px; letter-spacing: -0.3px; }
+          .hero-h         { font-size: 32px; letter-spacing: -0.5px; }
+          .mission-banner { padding: 24px 18px; }
+          .form-card      { padding: 24px 16px; }
+          .contact-pills  { flex-direction: column; align-items: flex-start; gap: 12px; }
+          .footer-cols    { flex-direction: column; gap: 20px; }
+          .footer-legal   { flex-direction: column; gap: 6px; }
         }
       `}</style>
 
@@ -306,11 +501,15 @@ export default function Page() {
           display:"flex", alignItems:"center", justifyContent:"space-between",
           background: scrolled ? "rgba(255,255,255,.97)" : "rgba(255,255,255,.9)",
           backdropFilter:"blur(16px)",
+          WebkitBackdropFilter:"blur(16px)",
           borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
           boxShadow: scrolled ? "0 2px 20px rgba(27,43,110,.07)" : "none",
           transition:"all .3s",
         }}>
-          <div style={{ display:"flex", alignItems:"center", gap:10, cursor:"pointer" }} onClick={() => go("home")}>
+          <div
+            style={{ display:"flex", alignItems:"center", gap:10, cursor:"pointer", flexShrink:0 }}
+            onClick={() => go("home")}
+          >
             <Image
               src="/glitzern-logo-no-bg-2.png"
               alt="Glitzern Technology"
@@ -326,13 +525,47 @@ export default function Page() {
             </span>
           </div>
 
+          {/* Desktop links — hidden on mobile */}
           <div className="hide-m" style={{ display:"flex", gap:36 }}>
-            {["Services","Process","Clients","About","Contact"].map(l => (
+            {NAV_LINKS.map(l => (
               <span key={l} className="nav-link" onClick={() => go(l.toLowerCase())}>{l}</span>
             ))}
           </div>
 
-          <button className="btn-primary hide-m" style={{ padding:"10px 22px", fontSize:13.5 }} onClick={() => go("contact")}>
+          {/* Desktop CTA — hidden on mobile */}
+          <button
+            className="btn-primary hide-m"
+            style={{ padding:"10px 22px", fontSize:13.5 }}
+            onClick={() => go("contact")}
+          >
+            Get in Touch
+          </button>
+
+          {/* Hamburger — hidden on desktop, visible on mobile */}
+          <button
+            className="hamburger"
+            onClick={() => setMenuOpen(m => !m)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            <span style={menuOpen ? { transform:"rotate(45deg) translate(5px,5px)" }  : {}} />
+            <span style={menuOpen ? { opacity:0 }                                     : {}} />
+            <span style={menuOpen ? { transform:"rotate(-45deg) translate(5px,-5px)" } : {}} />
+          </button>
+        </nav>
+
+        {/* ══ MOBILE MENU DRAWER ══ */}
+        <nav className={`mob-menu${menuOpen ? " open" : ""}`} aria-label="Mobile navigation">
+          {NAV_LINKS.map(l => (
+            <span key={l} className="mob-link" onClick={() => closeMenu(l.toLowerCase())}>
+              {l}
+            </span>
+          ))}
+          <button
+            className="btn-primary"
+            style={{ marginTop:12, width:"100%" }}
+            onClick={() => closeMenu("contact")}
+          >
             Get in Touch
           </button>
         </nav>
@@ -345,19 +578,20 @@ export default function Page() {
           background:"linear-gradient(170deg,#F0F5FF 0%,#FFFFFF 55%,#E8F7FD 100%)",
           overflow:"hidden",
         }}>
-          {[{s:460,t:"-80px",r:"-80px"},{s:300,t:"-40px",r:"-40px"}].map((r,i) => (
+          {/* Decorative rings */}
+          {[{s:460,t:"-80px",r:"-80px"},{s:300,t:"-40px",r:"-40px"}].map((ring,i) => (
             <div key={i} style={{
-              position:"absolute", width:r.s, height:r.s, borderRadius:"50%",
-              top:r.t, right:r.r,
+              position:"absolute", width:ring.s, height:ring.s, borderRadius:"50%",
+              top:ring.t, right:ring.r,
               border:`1.5px solid rgba(0,174,239,${i===0 ? .14 : .08})`,
               pointerEvents:"none",
               animation: i===0 ? "pulseRing 8s ease-in-out infinite" : "none",
             }} />
           ))}
           <div style={{
-            position:"absolute", bottom:"-60px", left:"-60px", width:380, height:380, borderRadius:"50%",
-            border:"1.5px solid rgba(0,174,239,.1)", pointerEvents:"none",
-            animation:"pulseRing 10s ease-in-out infinite reverse",
+            position:"absolute", bottom:"-60px", left:"-60px", width:380, height:380,
+            borderRadius:"50%", border:"1.5px solid rgba(0,174,239,.1)",
+            pointerEvents:"none", animation:"pulseRing 10s ease-in-out infinite reverse",
           }} />
           <div style={{
             position:"absolute", inset:0, pointerEvents:"none",
@@ -365,21 +599,23 @@ export default function Page() {
             backgroundSize:"32px 32px",
           }} />
 
+          {/* Badge */}
           <div className="a1" style={{
             display:"inline-flex", alignItems:"center", gap:8,
             background:"rgba(0,174,239,.08)", border:"1.5px solid rgba(0,174,239,.22)",
             borderRadius:100, padding:"7px 18px", marginBottom:32,
             fontSize:13, fontWeight:600, color:"var(--cyan-dark)",
+            flexWrap:"wrap", justifyContent:"center",
           }}>
-            <span style={{ width:7, height:7, borderRadius:"50%", background:"var(--cyan)", display:"inline-block" }} />
+            <span style={{ width:7, height:7, borderRadius:"50%", background:"var(--cyan)", display:"inline-block", flexShrink:0 }} />
             Premier Technology Solutions Provider · Serving Clients Worldwide
           </div>
 
-          <h1 className="a2 hero-h" style={{
-            fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800,
-            fontSize:64, letterSpacing:"-2px", lineHeight:1.1,
-            color:"var(--navy)", maxWidth:820, marginBottom:24,
-          }}>
+          {/* hero-h carries font-size so breakpoints can override it */}
+          <h1
+            className="a2 hero-h"
+            style={{ lineHeight:1.1, color:"var(--navy)", maxWidth:820, marginBottom:24 }}
+          >
             Your Potential.{" "}
             <span className="grad">Our Passion.</span>
             <br />We Make IT Happen.
@@ -389,7 +625,9 @@ export default function Page() {
             fontSize:18, color:"var(--text-body)", maxWidth:560,
             lineHeight:1.75, marginBottom:42, fontWeight:400,
           }}>
-            Glitzern Technology is your trusted partner throughout every stage of the software development lifecycle — from initial conceptualization and consulting to comprehensive development and continuous support.
+            Glitzern Technology is your trusted partner throughout every stage of the software
+            development lifecycle — from initial conceptualization and consulting to comprehensive
+            development and continuous support.
           </p>
 
           <div className="a4" style={{ display:"flex", gap:14, flexWrap:"wrap", justifyContent:"center", marginBottom:72 }}>
@@ -397,11 +635,8 @@ export default function Page() {
             <button className="btn-outline" onClick={() => go("services")}>Explore Services</button>
           </div>
 
-          <div className="a5 g4" style={{
-            background:"#fff", border:"1.5px solid var(--border)", borderRadius:16,
-            overflow:"hidden", maxWidth:720, width:"100%",
-            boxShadow:"0 4px 24px rgba(27,43,110,.08)",
-          }}>
+          {/* stats-strip carries max-width / border / shadow via CSS class */}
+          <div className="a5 g4 stats-strip">
             {STATS.map((s,i) => (
               <div key={i} style={{
                 padding:"22px 10px", textAlign:"center",
@@ -412,7 +647,10 @@ export default function Page() {
                   background:"linear-gradient(135deg,var(--navy),var(--cyan))",
                   WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent",
                 }}>{s.value}</div>
-                <div style={{ fontSize:11.5, color:"var(--text-muted)", marginTop:4, fontWeight:600, textTransform:"uppercase", letterSpacing:".06em" }}>
+                <div style={{
+                  fontSize:11.5, color:"var(--text-muted)", marginTop:4,
+                  fontWeight:600, textTransform:"uppercase", letterSpacing:".06em",
+                }}>
                   {s.label}
                 </div>
               </div>
@@ -421,16 +659,17 @@ export default function Page() {
         </section>
 
         {/* ══ SERVICES ══ */}
-        <section id="services" style={{ padding:"96px 6%", background:"var(--bg-subtle)" }}>
+        <section id="services" className="sec-pad" style={{ background:"var(--bg-subtle)" }}>
           <div style={{ maxWidth:1160, margin:"0 auto" }}>
             <div style={{ textAlign:"center", marginBottom:52 }}>
               <span className="sec-label">What We Do</span>
-              <h2 className="sec-h" style={{
-                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
-                letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:14,
-              }}>End-to-End Technology Services</h2>
+              {/* sec-h carries font-size so breakpoints can override it */}
+              <h2 className="sec-h" style={{ marginTop:10, marginBottom:14 }}>
+                End-to-End Technology Services
+              </h2>
               <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:520, margin:"0 auto", lineHeight:1.7 }}>
-                Whether you're a start-up seeking to make your mark or an established business enhancing your digital presence — we have a solution for you.
+                Whether you&apos;re a start-up seeking to make your mark or an established business
+                enhancing your digital presence — we have a solution for you.
               </p>
             </div>
             <div className="g3">
@@ -455,16 +694,17 @@ export default function Page() {
         </section>
 
         {/* ══ PROCESS ══ */}
-        <section id="process" style={{ padding:"96px 6%", background:"var(--bg)" }}>
+        <section id="process" className="sec-pad" style={{ background:"var(--bg)" }}>
           <div style={{ maxWidth:1160, margin:"0 auto" }} className="g2c">
             <div>
               <span className="sec-label">How We Work</span>
-              <h2 style={{
-                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
-                letterSpacing:"-1.2px", color:"var(--navy)", lineHeight:1.15, marginTop:10, marginBottom:18,
-              }}>Our Process</h2>
+              <h2 className="sec-h" style={{ lineHeight:1.15, marginTop:10, marginBottom:18 }}>
+                Our Process
+              </h2>
               <p style={{ fontSize:16, color:"var(--text-body)", lineHeight:1.75, marginBottom:34 }}>
-                A structured, transparent six-step delivery model — from understanding your goals all the way through to ongoing support. We keep you informed and involved at every stage, making the process smooth and hassle-free.
+                A structured, transparent six-step delivery model — from understanding your goals
+                all the way through to ongoing support. We keep you informed and involved at every
+                stage, making the process smooth and hassle-free.
               </p>
               <button className="btn-primary" onClick={() => go("contact")}>Discuss Your Project →</button>
             </div>
@@ -473,7 +713,9 @@ export default function Page() {
                 <div key={i} className="step-card">
                   <div style={{
                     flexShrink:0, width:42, height:42, borderRadius:11,
-                    background: i%2===0 ? "linear-gradient(135deg,var(--cyan),var(--navy))" : "var(--bg-mid)",
+                    background: i%2===0
+                      ? "linear-gradient(135deg,var(--cyan),var(--navy))"
+                      : "var(--bg-mid)",
                     display:"flex", alignItems:"center", justifyContent:"center",
                     fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:12,
                     color: i%2===0 ? "#fff" : "var(--navy)",
@@ -491,16 +733,16 @@ export default function Page() {
         </section>
 
         {/* ══ WHY GLITZERN ══ */}
-        <section id="about" style={{ padding:"96px 6%", background:"var(--bg-mid)" }}>
+        <section id="about" className="sec-pad" style={{ background:"var(--bg-mid)" }}>
           <div style={{ maxWidth:1160, margin:"0 auto" }}>
             <div style={{ textAlign:"center", marginBottom:52 }}>
               <span className="sec-label">Why Choose Us</span>
-              <h2 style={{
-                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
-                letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:12,
-              }}>Why Choose Glitzern?</h2>
+              <h2 className="sec-h" style={{ marginTop:10, marginBottom:12 }}>
+                Why Choose Glitzern?
+              </h2>
               <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:500, margin:"0 auto", lineHeight:1.7 }}>
-                We believe every business deserves the best technology solutions to thrive in today's competitive market — at a price that makes sense.
+                We believe every business deserves the best technology solutions to thrive in
+                today&apos;s competitive market — at a price that makes sense.
               </p>
             </div>
             <div className="g2">
@@ -525,16 +767,16 @@ export default function Page() {
         </section>
 
         {/* ══ TRUSTED CLIENTS ══ */}
-        <section id="clients" style={{ padding:"96px 6%", background:"var(--bg)" }}>
+        <section id="clients" className="sec-pad" style={{ background:"var(--bg)" }}>
           <div style={{ maxWidth:1160, margin:"0 auto" }}>
             <div style={{ textAlign:"center", marginBottom:52 }}>
               <span className="sec-label">Our Clients</span>
-              <h2 style={{
-                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
-                letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:12,
-              }}>Trusted by Businesses Worldwide</h2>
+              <h2 className="sec-h" style={{ marginTop:10, marginBottom:12 }}>
+                Trusted by Businesses Worldwide
+              </h2>
               <p style={{ fontSize:16.5, color:"var(--text-body)", maxWidth:520, margin:"0 auto", lineHeight:1.7 }}>
-                From start-ups to established enterprises — our client-centric approach has earned us a reputation for reliability, innovation, and excellence across industries worldwide.
+                From start-ups to established enterprises — our client-centric approach has earned
+                us a reputation for reliability, innovation, and excellence across industries worldwide.
               </p>
             </div>
 
@@ -544,21 +786,19 @@ export default function Page() {
               ))}
             </div>
 
-            <div style={{
-              background:"linear-gradient(135deg,var(--navy) 0%,#2D3F8A 100%)",
-              borderRadius:20, padding:"44px 48px",
-              display:"flex", alignItems:"center", justifyContent:"space-between",
-              flexWrap:"wrap", gap:28,
-            }}>
+            {/* mission-banner carries padding via CSS class */}
+            <div className="mission-banner">
               <div style={{ maxWidth:580 }}>
                 <p style={{
                   fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:22, fontWeight:700,
                   color:"#fff", lineHeight:1.5, marginBottom:12,
                 }}>
-                  "Your Potential. Our Passion. We Make IT Happen."
+                  &ldquo;Your Potential. Our Passion. We Make IT Happen.&rdquo;
                 </p>
                 <p style={{ fontSize:15, color:"rgba(255,255,255,.6)", lineHeight:1.7 }}>
-                  Our mission is to empower businesses of every size with high-quality, customized technology solutions at affordable prices — ensuring satisfaction regardless of project size or budget.
+                  Our mission is to empower businesses of every size with high-quality, customized
+                  technology solutions at affordable prices — ensuring satisfaction regardless of
+                  project size or budget.
                 </p>
               </div>
               <button className="btn-primary" style={{ flexShrink:0 }} onClick={() => go("contact")}>
@@ -569,11 +809,21 @@ export default function Page() {
         </section>
 
         {/* ══ TECH MARQUEE ══ */}
-        <section style={{ padding:"56px 0", background:"var(--bg-subtle)", overflow:"hidden", borderTop:"1px solid var(--border)", borderBottom:"1px solid var(--border)" }}>
-          <p style={{ textAlign:"center", fontSize:11, fontWeight:700, letterSpacing:".12em", textTransform:"uppercase", color:"var(--text-muted)", marginBottom:28 }}>
+        <section style={{
+          padding:"56px 0", background:"var(--bg-subtle)", overflow:"hidden",
+          borderTop:"1px solid var(--border)", borderBottom:"1px solid var(--border)",
+        }}>
+          <p style={{
+            textAlign:"center", fontSize:11, fontWeight:700, letterSpacing:".12em",
+            textTransform:"uppercase", color:"var(--text-muted)", marginBottom:28,
+          }}>
             Technologies We Work With
           </p>
-          <div style={{ display:"flex", overflow:"hidden", maskImage:"linear-gradient(to right,transparent,black 10%,black 90%,transparent)" }}>
+          <div style={{
+            display:"flex", overflow:"hidden",
+            maskImage:"linear-gradient(to right,transparent,black 10%,black 90%,transparent)",
+            WebkitMaskImage:"linear-gradient(to right,transparent,black 10%,black 90%,transparent)",
+          }}>
             <div style={{ display:"flex", gap:12, animation:"marquee 28s linear infinite", width:"max-content" }}>
               {[...TECH,...TECH].map((t,i) => <span key={i} className="tech-b">{t}</span>)}
             </div>
@@ -581,16 +831,16 @@ export default function Page() {
         </section>
 
         {/* ══ CONTACT ══ */}
-        <section id="contact" style={{ padding:"96px 6%", background:"var(--bg)" }}>
+        <section id="contact" className="sec-pad" style={{ background:"var(--bg)" }}>
           <div style={{ maxWidth:760, margin:"0 auto" }}>
             <div style={{ textAlign:"center", marginBottom:52 }}>
               <span className="sec-label">Contact Us</span>
-              <h2 style={{
-                fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:42, fontWeight:800,
-                letterSpacing:"-1.2px", color:"var(--navy)", marginTop:10, marginBottom:14,
-              }}>Ready to Take Your Business to the Next Level?</h2>
+              <h2 className="sec-h" style={{ marginTop:10, marginBottom:14 }}>
+                Ready to Take Your Business to the Next Level?
+              </h2>
               <p style={{ fontSize:16.5, color:"var(--text-body)", lineHeight:1.7 }}>
-                Contact Glitzern Technology today to discuss your project requirements and discover how we can help you achieve your goals.
+                Contact Glitzern Technology today to discuss your project requirements and discover
+                how we can help you achieve your goals.
               </p>
             </div>
 
@@ -609,34 +859,56 @@ export default function Page() {
                 <h3 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:24, fontWeight:700, color:"var(--navy)", marginBottom:12 }}>
                   Message Sent!
                 </h3>
-                <p style={{ color:"var(--text-body)" }}>Our team will be in touch within 24 hours. We look forward to working with you.</p>
+                <p style={{ color:"var(--text-body)" }}>
+                  Our team will be in touch within 24 hours. We look forward to working with you.
+                </p>
               </div>
             ) : (
-              <div style={{ background:"#fff", borderRadius:20, padding:"44px 40px", border:"1.5px solid var(--border)", boxShadow:"0 6px 32px rgba(27,43,110,.07)" }}>
+              /* form-card carries padding via CSS class */
+              <div className="form-card">
                 <form onSubmit={handleSubmit} style={{ display:"flex", flexDirection:"column", gap:18 }}>
                   <div className="g2">
                     <div>
-                      <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Full Name</label>
-                      <input className="f-input" type="text" required placeholder="Your name"
-                        value={form.name} onChange={e => setForm({...form, name:e.target.value})} />
+                      <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>
+                        Full Name
+                      </label>
+                      <input
+                        className="f-input" type="text" required placeholder="Your name"
+                        value={form.name} onChange={e => setForm({...form, name:e.target.value})}
+                      />
                     </div>
                     <div>
-                      <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Email Address</label>
-                      <input className="f-input" type="email" required placeholder="you@company.com"
-                        value={form.email} onChange={e => setForm({...form, email:e.target.value})} />
+                      <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>
+                        Email Address
+                      </label>
+                      <input
+                        className="f-input" type="email" required placeholder="you@company.com"
+                        value={form.email} onChange={e => setForm({...form, email:e.target.value})}
+                      />
                     </div>
                   </div>
+
                   <div>
-                    <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Project Type</label>
-                    <input className="f-input" type="text" placeholder="e.g. Mobile App, Web Design, Custom Software"
-                      value={form.project} onChange={e => setForm({...form, project:e.target.value})} />
+                    <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>
+                      Project Type
+                    </label>
+                    <input
+                      className="f-input" type="text"
+                      placeholder="e.g. Mobile App, Web Design, Custom Software"
+                      value={form.project} onChange={e => setForm({...form, project:e.target.value})}
+                    />
                   </div>
+
                   <div>
-                    <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>Tell Us About Your Project</label>
-                    <textarea className="f-input" required rows={5}
+                    <label style={{ display:"block", fontSize:12, fontWeight:700, color:"var(--text-muted)", marginBottom:8, textTransform:"uppercase", letterSpacing:".07em" }}>
+                      Tell Us About Your Project
+                    </label>
+                    <textarea
+                      className="f-input" required rows={5}
                       placeholder="Describe your goals, requirements, and ideal timeline..."
                       style={{ resize:"vertical" }}
-                      value={form.message} onChange={e => setForm({...form, message:e.target.value})} />
+                      value={form.message} onChange={e => setForm({...form, message:e.target.value})}
+                    />
                   </div>
 
                   <HCaptcha
@@ -665,13 +937,18 @@ export default function Page() {
               </div>
             )}
 
-            <div style={{ marginTop:32, display:"flex", gap:24, flexWrap:"wrap", justifyContent:"center" }}>
+            {/* contact-pills stacks to column on mobile via CSS class */}
+            <div className="contact-pills">
               {[
                 { icon:"📍", text:"No:18/19, Nesavalar Coloni, Thuraiyur, Trichy — 621010" },
                 { icon:"⏱",  text:"Response within 24 hours" },
               ].map((c,i) => (
-                <div key={i} style={{ display:"flex", alignItems:"center", gap:8, fontSize:14, color:"var(--text-body)", fontWeight:500 }}>
-                  <span>{c.icon}</span>{c.text}
+                <div key={i} style={{
+                  display:"flex", alignItems:"flex-start", gap:8,
+                  fontSize:14, color:"var(--text-body)", fontWeight:500,
+                }}>
+                  <span style={{ flexShrink:0, marginTop:1 }}>{c.icon}</span>
+                  {c.text}
                 </div>
               ))}
             </div>
@@ -681,7 +958,9 @@ export default function Page() {
         {/* ══ FOOTER ══ */}
         <footer style={{ padding:"48px 6% 32px", background:"var(--navy-deep)" }}>
           <div style={{ maxWidth:1160, margin:"0 auto" }}>
-            <div style={{ display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:36, marginBottom:40 }}>
+
+            {/* footer-inner stacks to column on ≤960px via CSS class */}
+            <div className="footer-inner">
               <div style={{ maxWidth:320 }}>
                 <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:16 }}>
                   <Image
@@ -704,35 +983,51 @@ export default function Page() {
                   Trichy — 621010, India
                 </p>
                 <p style={{ fontSize:13, color:"rgba(255,255,255,.25)", fontStyle:"italic" }}>
-                  "Your Potential. Our Passion. We Make IT Happen."
+                  &ldquo;Your Potential. Our Passion. We Make IT Happen.&rdquo;
                 </p>
               </div>
 
-              <div style={{ display:"flex", gap:56, flexWrap:"wrap" }}>
+              {/* footer-cols stacks to column on ≤580px via CSS class */}
+              <div className="footer-cols">
                 {[
-                  { label:"Services", items:["Customized Web Design","Web Development","Custom Software","Mobile App Development","QA & Testing","IT Consulting"] },
-                  { label:"Company",  items:["About Us","Our Process","Our Clients","Contact"] },
+                  {
+                    label: "Services",
+                    items: ["Customized Web Design","Web Development","Custom Software","Mobile App Development","QA & Testing","IT Consulting"],
+                  },
+                  {
+                    label: "Company",
+                    items: ["About Us","Our Process","Our Clients","Contact"],
+                  },
                 ].map(col => (
                   <div key={col.label}>
                     <p style={{ fontSize:11, fontWeight:700, letterSpacing:".1em", textTransform:"uppercase", color:"var(--cyan)", marginBottom:14 }}>
                       {col.label}
                     </p>
-                    {col.items.map(s => (
-                      <p key={s}
+                    {col.items.map(item => (
+                      <p
+                        key={item}
                         style={{ fontSize:13.5, color:"rgba(255,255,255,.4)", marginBottom:9, cursor:"pointer", transition:"color .18s" }}
-                        onMouseEnter={e => (e.target as HTMLElement).style.color="rgba(255,255,255,.8)"}
-                        onMouseLeave={e => (e.target as HTMLElement).style.color="rgba(255,255,255,.4)"}
-                      >{s}</p>
+                        onMouseEnter={e => ((e.target as HTMLElement).style.color = "rgba(255,255,255,.8)")}
+                        onMouseLeave={e => ((e.target as HTMLElement).style.color = "rgba(255,255,255,.4)")}
+                      >
+                        {item}
+                      </p>
                     ))}
                   </div>
                 ))}
               </div>
             </div>
 
-            <div style={{ borderTop:"1px solid rgba(255,255,255,.08)", paddingTop:24, display:"flex", justifyContent:"space-between", flexWrap:"wrap", gap:10 }}>
-              <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>© 2025 Glitzern Technology Pvt. Ltd. All rights reserved.</p>
-              <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>Software Excellence · Ethical Practice · Global Standards</p>
+            {/* footer-legal stacks to column on ≤580px via CSS class */}
+            <div className="footer-legal">
+              <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>
+                © 2025 Glitzern Technology Pvt. Ltd. All rights reserved.
+              </p>
+              <p style={{ fontSize:13, color:"rgba(255,255,255,.25)" }}>
+                Software Excellence · Ethical Practice · Global Standards
+              </p>
             </div>
+
           </div>
         </footer>
 
